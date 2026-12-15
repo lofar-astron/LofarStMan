@@ -119,11 +119,11 @@ class LofarStMan final : public casacore::DataManager
 public:
     // Create a Lofar storage manager with the given name.
     // If no name is used, it is set to "LofarStMan"
-  explicit LofarStMan (const casacore::String& dataManagerName = "LofarStMan");
+  explicit LofarStMan (const std::string& dataManagerName = "LofarStMan");
 
   // Create a Lofar storage manager with the given name.
   // The specifications are part of the record (as created by dataManagerSpec).
-  LofarStMan (const casacore::String& dataManagerName, const casacore::Record& spec);
+  LofarStMan (const std::string& dataManagerName, const casacore::Record& spec);
   
   ~LofarStMan();
 
@@ -131,10 +131,10 @@ public:
   virtual casacore::DataManager* clone() const override;
   
   // Get the type name of the data manager (i.e. LofarStMan).
-  virtual casacore::String dataManagerType() const override;
+  virtual std::string dataManagerType() const override;
   
   // Get the name given to the storage manager (in the constructor).
-  virtual casacore::String dataManagerName() const override;
+  virtual std::string dataManagerName() const override;
   
   // Record a record containing data manager specifications.
   virtual casacore::Record dataManagerSpec() const override;
@@ -161,7 +161,7 @@ public:
   // Make the object from the type name string.
   // This function gets registered in the DataManager "constructor" map.
   // The caller has to delete the object.
-  static casacore::DataManager* makeObject (const casacore::String& aDataManType,
+  static casacore::DataManager* makeObject (const std::string& aDataManType,
                                         const casacore::Record& spec);
 
   // Register the class name and the static makeObject "constructor".
@@ -259,17 +259,17 @@ private:
   // The caller has to delete the newly created object.
   // <group>
   // Create a scalar column.
-  casacore::DataManagerColumn* makeScalarColumn (const casacore::String& aName,
+  casacore::DataManagerColumn* makeScalarColumn (const std::string& aName,
 					       int aDataType,
-					       const casacore::String& aDataTypeID) override;
+					       const std::string& aDataTypeID) override;
   // Create a direct array column.
-  casacore::DataManagerColumn* makeDirArrColumn (const casacore::String& aName,
+  casacore::DataManagerColumn* makeDirArrColumn (const std::string& aName,
 					       int aDataType,
-					       const casacore::String& aDataTypeID) override;
+					       const std::string& aDataTypeID) override;
   // Create an indirect array column.
-  casacore::DataManagerColumn* makeIndArrColumn (const casacore::String& aName,
+  casacore::DataManagerColumn* makeIndArrColumn (const std::string& aName,
 					       int aDataType,
-					       const casacore::String& aDataTypeID) override;
+					       const std::string& aDataTypeID) override;
   // </group>
 
   // Initialize by reading the header info.
@@ -315,7 +315,7 @@ private:
 
   //# Declare member variables.
   // Name of data manager.
-  casacore::String itsDataManName;
+  std::string itsDataManName;
   // The number of rows in the columns.
   unsigned int         itsNrRows;
   // The antennae forming the baselines.

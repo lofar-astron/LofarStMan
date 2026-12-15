@@ -416,7 +416,7 @@ void readTable (unsigned int nseq, unsigned int nant, unsigned int nchan, unsign
   AlwaysAssertExit (nrow == nseq*nbasel);
   AlwaysAssertExit (!tab.canAddRow());
   AlwaysAssertExit (!tab.canRemoveRow());
-  AlwaysAssertExit (tab.canRemoveColumn(Vector<String>(1, "DATA")));
+  AlwaysAssertExit (tab.canRemoveColumn(Vector<std::string>(1, "DATA")));
   // Create objects for all mandatory MS columns.
   ArrayColumn<Complex> dataCol(tab, "DATA");
   ArrayColumn<float> weightCol(tab, "WEIGHT");

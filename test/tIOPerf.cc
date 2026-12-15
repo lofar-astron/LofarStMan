@@ -21,7 +21,6 @@
 
 #include <casacore/casa/Containers/Block.h>
 #include <casacore/casa/OS/Timer.h>
-#include <casacore/casa/BasicSL/String.h>
 
 #include <unistd.h>
 #include <fcntl.h>
@@ -63,7 +62,7 @@ unsigned int nalign (unsigned int size, unsigned int alignment)
 }
 
 void writeData (unsigned int nseq, unsigned int nant, unsigned int nchan, unsigned int npol,
-                unsigned int alignment, const String& ext)
+                unsigned int alignment, const std::string& ext)
 {
   unsigned int nrbl = nant*(nant+1)/2;
   // Create and initialize blocks for data, seqnr, and nsample.
@@ -154,7 +153,7 @@ void writeData3 (unsigned int nseq, unsigned int nant, unsigned int nchan, unsig
 }
 
 void readSeq (unsigned int nseq, unsigned int nant, unsigned int nchan, unsigned int npol,
-              unsigned int alignment, const String& ext)
+              unsigned int alignment, const std::string& ext)
 {
   unsigned int nrbl = nant*(nant+1)/2;
   // Create and initialize blocks for data, seqnr, and nsample.
@@ -443,7 +442,7 @@ int main (int argc, char* argv[])
       istringstream istr(argv[8]);
       istr >> subtype;
     }
-    String ext;
+    std::string ext;
     if (argc > 9) {
       ext = argv[9];
     }
