@@ -37,7 +37,7 @@ using namespace casacore;
 
 namespace LOFAR {
 
-LofarStMan::LofarStMan (const String& dataManName)
+LofarStMan::LofarStMan (const std::string& dataManName)
 : DataManager    (),
   itsDataManName (dataManName),
   itsFD          (-1),
@@ -45,7 +45,7 @@ LofarStMan::LofarStMan (const String& dataManName)
   itsSeqFile     (nullptr)
 {}
 
-LofarStMan::LofarStMan (const String& dataManName,
+LofarStMan::LofarStMan (const std::string& dataManName,
                         const Record&)
 : DataManager    (),
   itsDataManName (dataManName),
@@ -75,12 +75,12 @@ DataManager* LofarStMan::clone() const
   return new LofarStMan (*this);
 }
 
-String LofarStMan::dataManagerType() const
+std::string LofarStMan::dataManagerType() const
 {
   return "LofarStMan";
 }
 
-String LofarStMan::dataManagerName() const
+std::string LofarStMan::dataManagerName() const
 {
   return itsDataManName;
 }
@@ -91,9 +91,9 @@ Record LofarStMan::dataManagerSpec() const
 }
 
 
-DataManagerColumn* LofarStMan::makeScalarColumn (const String& name,
+DataManagerColumn* LofarStMan::makeScalarColumn (const std::string& name,
                                                  int dtype,
-                                                 const String&)
+                                                 const std::string&)
 {
   LofarColumn* col;
   if (name == "TIME"  ||  name == "TIME_CENTROID") {
@@ -113,16 +113,16 @@ DataManagerColumn* LofarStMan::makeScalarColumn (const String& name,
   return col;
 }
 
-DataManagerColumn* LofarStMan::makeDirArrColumn (const String& name,
+DataManagerColumn* LofarStMan::makeDirArrColumn (const std::string& name,
                                                  int dataType,
-                                                 const String& dataTypeId)
+                                                 const std::string& dataTypeId)
 {
   return makeIndArrColumn (name, dataType, dataTypeId);
 }
 
-DataManagerColumn* LofarStMan::makeIndArrColumn (const String& name,
+DataManagerColumn* LofarStMan::makeIndArrColumn (const std::string& name,
                                                  int dtype,
-                                                 const String&)
+                                                 const std::string&)
 {
   LofarColumn* col;
   if (name == "UVW") {
@@ -146,7 +146,7 @@ DataManagerColumn* LofarStMan::makeIndArrColumn (const String& name,
   return col;
 }
 
-DataManager* LofarStMan::makeObject (const String& group, const Record& spec)
+DataManager* LofarStMan::makeObject (const std::string& group, const Record& spec)
 {
   // This function is called when reading a table back.
   return new LofarStMan (group, spec);
@@ -225,7 +225,7 @@ void LofarStMan::openFiles (bool writable)
   // Open the data file using unbuffered IO.
   // First close if needed.
   closeFiles();
-  String fname (fileName() + "data");
+  std::string fname (fileName() + "data");
   itsFD = FiledesIO::open (fname.c_str(), writable);
   itsRegFile = new FiledesIO (itsFD);
   // Set correct number of rows.
