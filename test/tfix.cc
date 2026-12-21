@@ -20,31 +20,35 @@
 //# $Id$
 
 #include "LofarStMan/LofarStMan.h"
+
+#include <iostream>
+
 #include <casacore/tables/Tables/TableDesc.h>
 #include <casacore/tables/Tables/Table.h>
 #include <casacore/tables/Tables/ArrColDesc.h>
 #include <casacore/casa/Exceptions/Error.h>
-#include <casacore/casa/iostream.h>
 
-using namespace LOFAR;
-using namespace casacore;
+using casacore::ArrayColumnDesc;
+using casacore::Table;
+using casacore::TableDesc;
+
+using LOFAR::LofarStMan;
 
 // This program adds column WEIGHT_SPECTRUM using LofarStMan.
 // It adds it to the existing LofarStMan data manager in an MS, otherwise
 // another data manager is created whih will not be able to find the data files.
 
-
-void fixTable (const String& name)
+void fixTable (const std::string& name)
 {
   Table t(name, Table::Update);
   if (t.tableDesc().isColumn("WEIGHT_SPECTRUM")) {
-    cout << "MS already contains column WEIGHT_SPECTRUM" << endl;
+    std::cout << "MS already contains column WEIGHT_SPECTRUM\n";
   } else {
     TableDesc td;
     ArrayColumnDesc<float> cd("WEIGHT_SPECTRUM");
     //# Note: true means add to existing LofarStMan.
     t.addColumn (cd, "LofarStMan", true);
-    cout << "Added column WEIGHT_SPECTRUM to the MS" << endl;
+    std::cout << "Added column WEIGHT_SPECTRUM to the MS\n";
   }
 }
 
@@ -54,12 +58,12 @@ int main (int argc, char* argv[])
     // Register LofarStMan to be able to read it back.
     LofarStMan::registerClass();
     if (argc <= 1) {
-      cout << "Run as:  tfix msname" << endl;
+      std::cout << "Run as:  tfix msname\n";
       return 0;
     }
     fixTable (argv[1]);
-  } catch (AipsError& x) {
-    cout << "Caught an exception: " << x.getMesg() << endl;
+  } catch (casacore::AipsError& x) {
+    std::cout << "Caught an exception: " << x.getMesg() << '\n';
     return 1;
   } 
   return 0;                           // exit with success status
